@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body class="banking-login">
+  <div class="banking-container">
+    <!-- Left Image -->
+    <div class="banking-left">
+      <img src="{{ url_for('static', filename='secure-payment.png') }}" alt="Secure Payment">
+    </div>
+
+    <!-- Right Login Form -->
+    <div class="banking-right">
+      <h1>Banking</h1>
+      <form method="POST" action="/login">
+        <div class="input-group">
+          <input type="text" name="username" placeholder="User ID" required>
+        </div>
+
+        <div class="input-group">
+          <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <div class="form-options">
+          <label><input type="checkbox" name="remember"> Remember Me</label>
+          <a href="/forgot-password" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <p class="error-msg">{{ msg }}</p>
+
+        <button type="submit" class="login-btn">🔒 Login</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

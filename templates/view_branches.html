@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Branches</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cards.css') }}">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Admin Dashboard</h2>
+      <ul>
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/customers">Customers</a></li>
+        <li><a href="/transactions">Transactions</a></li>
+        <li><a href="/loans">Loans</a></li>
+        <li><a href="/banks">Banks</a></li>
+        <li><a href="/branches" class="active">Branches</a></li>
+        <li><a href="/accounts">Accounts</a></li>
+        <li><a href="/employees">Employees</a></li>
+        <li><a href="/payments">Payments</a></li>
+        <li><a href="/logout" class="logout">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <h1>All Branches</h1>
+        <div class="profile-info">
+          <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="Admin Avatar">
+          <span>{{ session['user'] }}</span>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <form method="POST" style="margin-top: 20px;">
+        <input type="text" name="search" placeholder="Search by ID, name, or location..." value="{{ search_query }}"
+          style="padding: 10px 15px; width: 300px; border: 1px solid #ccc; border-radius: 8px;">
+        <button type="submit"
+          style="padding: 10px 16px; background-color: #1e88e5; color: white; border: none; border-radius: 8px; cursor: pointer;">Search</button>
+      </form>
+
+      <!-- Branch Cards -->
+      <div class="card-grid" style="margin-top: 30px;">
+        {% for branch in branches %}
+        <div class="customer-card">
+          <h3>{{ branch[1] }}</h3>
+          <p><strong>ID:</strong> {{ branch[0] }}</p>
+          <p><strong>📍 Location:</strong> {{ branch[2] }}</p>
+          <p><strong>🏦 Bank ID:</strong> {{ branch[3] }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

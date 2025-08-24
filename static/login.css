@@ -1,0 +1,128 @@
+/* Match background to PNG green tone */
+body.banking-login {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #b3dbd3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Outer container */
+.banking-container {
+    display: flex;
+    width: 850px;
+    height: 500px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Left image section */
+.banking-left {
+    width: 50%;
+    background-color: #eafaf1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banking-left img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    padding: 20px;
+}
+
+/* Right login form */
+.banking-right {
+    width: 50%;
+    padding: 40px;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.banking-right h1 {
+    margin-bottom: 20px;
+    color: #1e1e1e;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.banking-right input {
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 16px;
+}
+
+/* ✅ Added styling for checkbox + link */
+.extras {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.extras a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.extras a:hover {
+    text-decoration: underline;
+}
+
+/* Button styling */
+.login-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-btn:hover {
+    background: #0056b3;
+}
+
+/* Error message if login fails */
+.error-msg {
+    color: red;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.input-group {
+  margin-bottom: 15px;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.forgot-link {
+  text-decoration: none;
+  color: #007bff;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}

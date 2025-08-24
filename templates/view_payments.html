@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Payments</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cards.css') }}">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Admin Dashboard</h2>
+      <ul>
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/customers">Customers</a></li>
+        <li><a href="/transactions">Transactions</a></li>
+        <li><a href="/loans">Loans</a></li>
+        <li><a href="/banks">Banks</a></li>
+        <li><a href="/branches">Branches</a></li>
+        <li><a href="/accounts">Accounts</a></li>
+        <li><a href="/employees">Employees</a></li>
+        <li><a href="/payments" class="active">Payments</a></li>
+        <li><a href="/logout">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <h1>All Payments</h1>
+        <div class="profile-info">
+          <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="Admin Avatar">
+          <span>{{ session['user'] }}</span>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <form method="POST" class="search-form" style="margin-bottom: 20px;">
+        <input type="text" name="search" placeholder="Search by Payment ID, Loan ID, Amount, or Date" value="{{ search_query }}">
+        <button type="submit">Search</button>
+      </form>
+
+      <!-- Styled Table -->
+      <div class="table-view">
+        <table>
+          <thead>
+            <tr>
+              <th>Payment ID</th>
+              <th>Loan ID</th>
+              <th>Amount Paid</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pay in payments %}
+            <tr>
+              <td>{{ pay[0] }}</td>
+              <td>{{ pay[1] }}</td>
+              <td>₹{{ pay[2] }}</td>
+              <td>{{ pay[3] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

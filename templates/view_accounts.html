@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Accounts</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cards.css') }}">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Admin Dashboard</h2>
+      <ul>
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/customers">Customers</a></li>
+        <li><a href="/transactions">Transactions</a></li>
+        <li><a href="/loans">Loans</a></li>
+        <li><a href="/banks">Banks</a></li>
+        <li><a href="/branches">Branches</a></li>
+        <li><a class="active" href="/accounts">Accounts</a></li>
+        <li><a href="/employees">Employees</a></li>
+        <li><a href="/payments">Payments</a></li>
+        <li><a href="/logout">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <h1>All Accounts</h1>
+        <div class="profile-info">
+            <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="Admin Avatar">
+          <span>{{ user }}</span>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <form method="POST" action="/accounts">
+        <input
+          type="text"
+          name="search"
+          placeholder="Search by ID, type, or branch..."
+          value="{{ search_query }}"
+          style="width: 300px; padding: 10px; margin: 20px 0; border-radius: 8px; border: 1px solid #ccc;"
+        >
+        <button
+          type="submit"
+          style="padding: 10px 18px; background-color: #1e88e5; color: white; border: none; border-radius: 8px; cursor: pointer;"
+        >
+          Search
+        </button>
+      </form>
+
+      <!-- Accounts Cards -->
+      <div class="card-grid">
+        {% for account in accounts %}
+        <div class="customer-card">
+          <h3>Account ID: {{ account[0] }}</h3>
+          <p><strong>Type:</strong> {{ account[1] }}</p>
+          <p><strong>Balance:</strong> ₹{{ account[2] }}</p>
+          <p><strong>Opened On:</strong> {{ account[3] }}</p>
+          <p><strong>Branch ID:</strong> {{ account[4] }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

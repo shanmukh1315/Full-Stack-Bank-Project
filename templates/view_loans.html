@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loans</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cards.css') }}">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Admin Dashboard</h2>
+      <ul>
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/customers">Customers</a></li>
+        <li><a href="/transactions">Transactions</a></li>
+        <li><a href="/loans" class="active">Loans</a></li>
+        <li><a href="/banks">Banks</a></li>
+        <li><a href="/branches">Branches</a></li>
+        <li><a href="/accounts">Accounts</a></li>
+        <li><a href="/employees">Employees</a></li>
+        <li><a href="/payments">Payments</a></li>
+        <li><a href="/logout" class="logout">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="top-bar">
+        <h1>All Loans</h1>
+        <div class="profile-info">
+          <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="Admin Avatar">
+          <span>{{ session['user'] }}</span>
+        </div>
+      </div>
+
+      <!-- Search Form -->
+      <form method="POST" style="margin-top: 20px;">
+        <input type="text" name="search" placeholder="Search by ID, customer, branch, or type..." value="{{ search_query }}" style="padding: 8px; width: 260px;">
+        <button type="submit" style="padding: 8px 16px;">Search</button>
+      </form>
+
+      <!-- Loan Cards -->
+      <div class="card-grid" style="margin-top: 30px;">
+        {% for l in loans %}
+        <div class="customer-card">
+          <h3>{{ l[1] }} Loan</h3>
+          <p><strong>ID:</strong> {{ l[0] }}</p>
+          <p><strong>Amount:</strong> ₹{{ l[2] }}</p>
+          <p><strong>Interest:</strong> {{ l[3] }}%</p>
+          <p><strong>Customer ID:</strong> {{ l[4] }}</p>
+          <p><strong>Branch ID:</strong> {{ l[5] }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

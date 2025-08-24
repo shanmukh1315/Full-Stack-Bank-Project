@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customers</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='cards.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>Admin Dashboard</h2>
+    <ul>
+      <li><a href="/">Dashboard</a></li>
+      <li><a href="/customers" class="active">Customers</a></li>
+      <li><a href="/transactions">Transactions</a></li>
+      <li><a href="/loans">Loans</a></li>
+      <li><a href="/banks">Banks</a></li>
+      <li><a href="/branches">Branches</a></li>
+      <li><a href="/accounts">Accounts</a></li>
+      <li><a href="/employees">Employees</a></li>
+      <li><a href="/payments">Payments</a></li>
+      <li><a href="/logout">Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="top-bar">
+      <h1>All Customers</h1>
+      <div class="profile-info">
+        <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="Admin Avatar">
+        <span>{{ session['user'] }}</span>
+        <span>{{ user }}</span>
+      </div>
+    </div>
+
+    <!-- Search + Add -->
+    <div style="display: flex; justify-content: space-between; margin-top: 20px; align-items: center;">
+      <form method="POST" action="/customers">
+        <input type="text" name="search" placeholder="Search by name, email, or phone..." value="{{ search_query }}" style="padding: 10px; width: 280px; border-radius: 6px; border: 1px solid #ccc;">
+        <button type="submit" style="padding: 10px 16px; border: none; background: #1e88e5; color: white; border-radius: 6px;">Search</button>
+      </form>
+      <button onclick="document.getElementById('addModal').style.display='block'" style="padding: 10px 16px; background: #3949ab; color: white; border: none; border-radius: 6px;">+ Add Customer</button>
+    </div>
+
+    <!-- Cards -->
+    <div class="card-grid">
+      {% for c in customers %}
+      <div class="customer-card">
+        <h3>{{ c[1] }}</h3>
+        <p><strong>ID:</strong> {{ c[0] }}</p>
+        <p><strong>📍 Address:</strong> {{ c[2] }}</p>
+        <p><strong>📞 Phone:</strong> {{ c[3] }}</p>
+        <p><strong>📧 Email:</strong> {{ c[4] }}</p>
+        <p><strong>🔒 SSN:</strong> {{ c[5] }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </main>
+</div>
+
+<!-- Add Customer Modal -->
+<div id="addModal" style="display:none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0,0,0,0.5); z-index: 999;">
+  <div style="background: white; padding: 30px; border-radius: 12px; width: 400px; margin: 100px auto;">
+    <h2 style="margin-top: 0;">Add New Customer</h2>
+    <form action="/add-customer" method="POST">
+      <input type="number" name="customer_id" placeholder="Customer ID" required style="width: 100%; margin-bottom: 10px; padding: 10px;">
+      <input type="text" name="name" placeholder="Name" required style="width: 100%; margin-bottom: 10px; padding: 10px;">
+      <input type="text" name="address" placeholder="Address" required style="width: 100%; margin-bottom: 10px; padding: 10px;">
+      <input type="text" name="phone" placeholder="Phone" required style="width: 100%; margin-bottom: 10px; padding: 10px;">
+      <input type="email" name="email" placeholder="Email" required style="width: 100%; margin-bottom: 10px; padding: 10px;">
+      <input type="text" name="ssn" placeholder="SSN" required style="width: 100%; margin-bottom: 20px; padding: 10px;">
+      <div style="display: flex; justify-content: space-between;">
+        <button type="submit" style="padding: 10px 20px; background: #1e88e5; color: white; border: none; border-radius: 6px;">Add</button>
+        <button type="button" onclick="document.getElementById('addModal').style.display='none'" style="padding: 10px 20px; background: #ccc; border: none; border-radius: 6px;">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

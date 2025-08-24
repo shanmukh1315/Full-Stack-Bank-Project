@@ -1,0 +1,52 @@
+<!-- index.html - Dashboard Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bank Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-container">
+    <div class="header">
+      <h2>Welcome, {{ user }}</h2>
+      <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="cards">
+      <a href="/customers" class="card">
+        <h3>👥 View Customers</h3>
+        <p>Browse customer details and contact info.</p>
+      </a>
+      <a href="/transactions" class="card">
+        <h3>💳 View Transactions</h3>
+        <p>Check deposit, withdrawal, and transfer records.</p>
+      </a>
+      <a href="/loans" class="card">
+        <h3>🏦 View Loans</h3>
+        <p>Track active loan accounts and details.</p>
+      </a>
+      <a href="/banks" class="card">
+        <h3>🏛️ View Banks</h3>
+        <p>Explore all banks and IDs.</p>
+      </a>
+      <a href="/branches" class="card">
+        <h3>📍 View Branches</h3>
+        <p>Branch names, location, and bank link.</p>
+      </a>
+      <a href="/accounts" class="card">
+        <h3>💼 View Accounts</h3>
+        <p>Details of account type, balance and branch.</p>
+      </a>
+      <a href="/employees" class="card">
+        <h3>👨‍💼 View Employees</h3>
+        <p>Roles, salary, contact info and branch.</p>
+      </a>
+      <a href="/payments" class="card">
+        <h3>💰 View Payments</h3>
+        <p>All loan payments and payment date.</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
